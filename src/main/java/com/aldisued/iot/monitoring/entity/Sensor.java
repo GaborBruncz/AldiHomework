@@ -1,91 +1,100 @@
 package com.aldisued.iot.monitoring.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 
 @Table(name = "sensors")
 @Entity
 public class Sensor {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.UUID)
-  private UUID id;
+	@Id
+	@GeneratedValue(strategy = GenerationType.UUID)
+	private UUID id;
 
-  @Column(nullable = false)
-  private String name;
+	@Column(nullable = false)
+	private String name;
 
-  @Column(nullable = false)
-  private SensorType type;
+	@Column(nullable = false)
+	@Enumerated(EnumType.STRING)
+	private SensorType type;
 
-  public Sensor() {}
+	@OneToMany(mappedBy = "sensor", fetch = FetchType.EAGER)
+	private List<SensorReading> sensorReadings;
 
-  public Sensor(String name, SensorType type) {
-    this.name = name;
-    this.type = type;
-  }
+	@OneToMany(mappedBy = "sensor", fetch = FetchType.EAGER)
+	private List<Alert> alerts;
 
-  public UUID getId() {
-    return id;
-  }
+	public Sensor() {
+	}
 
-  public void setId(UUID id) {
-    this.id = id;
-  }
+	public Sensor(String name, SensorType type) {
+		this.name = name;
+		this.type = type;
+	}
 
-  public String getName() {
-    return name;
-  }
+	public UUID getId() {
+		return id;
+	}
 
-  public void setName(String name) {
-    this.name = name;
-  }
+	public void setId(UUID id) {
+		this.id = id;
+	}
 
-  public SensorType getType() {
-    return type;
-  }
+	public String getName() {
+		return name;
+	}
 
-  public void setType(SensorType type) {
-    this.type = type;
-  }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-  public List<Alert> getAlerts() {
-    //TODO: Task 2
-    return null;
-  }
+	public SensorType getType() {
+		return type;
+	}
 
-  public void setAlerts(List<Alert> alerts) {
-    //TODO: Task 2
-  }
+	public void setType(SensorType type) {
+		this.type = type;
+	}
 
-  public List<SensorReading> getSensorReadings() {
-    //TODO: Task 2
-    return null;
-  }
+	public List<Alert> getAlerts() {
+		return alerts;
+	}
 
-  public void setSensorReadings(
-      List<SensorReading> sensorReadings) {
-    //TODO: Task 2
-  }
+	public void setAlerts(List<Alert> alerts) {
+		this.alerts = alerts;
+	}
 
-  @Override
-  public boolean equals(Object o) {
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-    Sensor sensor = (Sensor) o;
-    return Objects.equals(id, sensor.id) && Objects.equals(name, sensor.name)
-        && type == sensor.type;
-  }
+	public List<SensorReading> getSensorReadings() {
+		return sensorReadings;
+	}
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(id, name, type);
-  }
+	public void setSensorReadings(List<SensorReading> sensorReadings) {
+		this.sensorReadings = sensorReadings;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		Sensor sensor = (Sensor) o;
+		return Objects.equals(id, sensor.id) && Objects.equals(name, sensor.name) && type == sensor.type;
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, name, type);
+	}
 }
